@@ -12,7 +12,6 @@ import {
   Loader2,
   Music,
   Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import {
@@ -347,8 +346,7 @@ export default function Downloader() {
                   No video streams were returned for this video.
                 </p>
               ) : (
-                <>
-                  <div className="space-y-2.5">
+                <div className="space-y-2.5">
                     {videoInfo.videos.map((video, idx) => (
                       <div
                         key={`${video.quality}-${video.extension}-${idx}`}
@@ -366,15 +364,10 @@ export default function Downloader() {
                               {video.sizeText}
                             </span>
                           )}
-                          {video.hasAudio ? (
+                          {video.hasAudio && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs">
                               <Volume2 className="w-3 h-3" />
                               <span>With Audio</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs">
-                              <VolumeX className="w-3 h-3" />
-                              <span>Video + Auto Audio</span>
                             </span>
                           )}
                         </div>
@@ -397,11 +390,7 @@ export default function Downloader() {
                             type="button"
                             onClick={() => handleVideoDownload(video)}
                             aria-label={`Download ${video.quality} video`}
-                            title={
-                              video.hasAudio
-                                ? "Download video"
-                                : "Download video and matching audio"
-                            }
+                            title="Download video"
                             className="h-9 w-9 rounded-lg bg-rose-600 hover:bg-rose-500 text-white inline-flex items-center justify-center transition cursor-pointer"
                           >
                             <Download className="w-4 h-4" />
@@ -409,13 +398,7 @@ export default function Downloader() {
                         </div>
                       </div>
                     ))}
-                  </div>
-                  <p className="mt-4 text-xs text-zinc-500">
-                    Adaptive streams also download the matching audio track
-                    automatically (allow multiple downloads/popups if prompted
-                    by your browser).
-                  </p>
-                </>
+                </div>
               )}
             </div>
           </div>
